@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Perfume ERP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{font-family:Arial;margin:0;}
+    #menu{background:#333;color:#fff;padding:10px;display:flex;flex-wrap:wrap;}
+    #menu button{background:#444;color:#fff;border:none;padding:10px;margin:2px;cursor:pointer;}
+    #menu button:hover{background:#555;}
+    .module{display:none;padding:20px;}
+  </style>
+</head>
+<body>
+
+<div id="menu">
+  <button onclick="showModule('dashboard')">Dashboard</button>
+  <button onclick="showModule('raw_material')">Raw Materials</button>
+  <button onclick="showModule('perfume_items')">Perfumes</button>
+  <button onclick="showModule('production')">Production</button>
+  <button onclick="showModule('sales')">Sales</button>
+  <button onclick="showModule('expenses')">Expenses</button>
+  <button onclick="showModule('customers')">Customers</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
+<div id="dashboard" class="module"></div>
+<div id="raw_material" class="module"></div>
+<div id="perfume_items" class="module"></div>
+<div id="production" class="module"></div>
+<div id="sales" class="module"></div>
+<div id="expenses" class="module"></div>
+<div id="customers" class="module"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/supabase.min.js"></script>
+<script src="supabase.js"></script>
+
+<script>
+const role = localStorage.getItem('role');
+if(!role){ window.location.href="index.html"; }
+
+if(role === "viewer"){
+  document.querySelectorAll("#menu button").forEach(btn=>{
+    if(btn.innerText.includes("Raw Materials") || 
+       btn.innerText.includes("Perfumes") ||
+       btn.innerText.includes("Production") ||
+       btn.innerText.includes("Sales") ||
+       btn.innerText.includes("Expenses") ||
+       btn.innerText.includes("Customers")){
+      btn.style.display="none";
+    }
+  });
+}
+
+function showModule(moduleId){
+  document.querySelectorAll(".module").forEach(m=>m.style.display="none");
+  document.getElementById(moduleId).style.display="block";
+  loadModule(moduleId);
+}
+
+function logout(){
+  supabase.auth.signOut();
+  localStorage.clear();
+  window.location.href="index.html";
+}
+
+async function loadModule(moduleId){
+  const container = document.getElementById(moduleId);
+  container.innerHTML="<h3>Loading...</h3>";
+
+  switch(moduleId){
+    case "dashboard":
+      container.innerHTML='<iframe src="dashboard_main.html" style="width:100%;height:600px;border:none;"></iframe>';
+      break;
+    case "raw_material":
+      container.innerHTML='<iframe src="raw_material.html" style="width:100%;height:600px;border:none;"></iframe>';
+      break;
+    case "perfume_items":
+      container.innerHTML='<iframe src="perfume_items.html" style="width:100%;height:600px;border:none;"></iframe>';
+      break;
+    case "production":
+      container.innerHTML='<iframe src="production.html" style="width:100%;height:600px;border:none;"></iframe>';
+      break;
+    case "sales":
+      container.innerHTML='<iframe src="sales.html" style="width:100%;height:600px;border:none;"></iframe>';
+      break;
+    case "expenses":
+      container.innerHTML='<iframe src="expenses.html" style="width:100%;height:600px;border:none;"></iframe>';
+      break;
+    case "customers":
+      container.innerHTML='<iframe src="customers.html" style="width:100%;height:600px;border:none;"></iframe>';
+      break;
+  }
+}
+
+showModule('dashboard');
+</script>
+
+</body>
+</html>
